@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------------------
+# Top-level dependencies for the TDE / MOSFiT fitting pipeline.
+#
+# This is the *human-edited* manifest (loose version bounds). After a known-good
+# install we freeze the EXACT resolved versions into requirements.lock.txt, and
+# that lockfile is what reruns use -- so the environment is reproducible.
+#
+# These mirror MOSFiT 1.2's own dependencies, WITH TWO DELIBERATE CHANGES:
+#   * mpi4py is intentionally OMITTED. MOSFiT only uses it for multi-node
+#     parallel runs; it has no macOS wheel and needs a system MPI library to
+#     build. MOSFiT falls back to a serial pool automatically when it's absent.
+#   * `corner` is ADDED -- we use it to draw the posterior "corner plot".
+#
+# numpy is capped at 1.26.4 because MOSFiT requires numpy<=1.26.4, and that is
+# also the last numpy with prebuilt wheels for Python 3.9.
+# ---------------------------------------------------------------------------
+
+# --- core scientific stack ---
+numpy<=1.26.4
+scipy>=1.2
+astropy>=5.0.1
+matplotlib>=3.0.0
+
+# --- MCMC / nested sampling ---
+emcee>=3.0.2          # the affine-invariant MCMC sampler MOSFiT fits with
+dynesty>=2.0.0        # alternative nested sampler MOSFiT can use
+
+# --- MOSFiT support libraries ---
+astrocats>=0.3.33     # downloads/parses Open Astronomy Catalog transient data
+extinction>=0.2.2     # Milky-Way dust extinction corrections (compiled C ext)
+numexpr>=2.6.1
+schwimmbad==0.3.0     # parallel "pool" abstraction (gives us the serial fallback)
+seaborn>=0.7.1
+palettable>=2.1.1
+inflect>=1.0.0
+Cython>=3.0.0
+nbstripout>=0.2.9
+six>=1.0.0
+
+# --- our analysis/plotting additions ---
+corner>=2.2.1         # posterior corner plots

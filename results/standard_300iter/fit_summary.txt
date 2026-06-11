@@ -1,0 +1,17 @@
+# MOSFiT TDE fit summary -- PS1-10jh
+# posterior samples (realizations): 100
+# median and 68% credible interval (16th-84th pct)
+
+Rph0           = 2.532  (+3.75 / -1.03)
+Tviscous       = 17.09  (+2.88 / -16.8)
+b              = 1.292  (+0.228 / -0.252)
+bhmass         = 6.282e+05  (+5.29e+05 / -4.04e+05)
+efficiency     = 0.00968  (+0.0245 / -0.00452)
+lphoto         = 1.046  (+0.221 / -0.292)
+nhhost         = 1.543e+18  (+7.25e+18 / -1.34e+18)
+starmass       = 0.9908  (+0.321 / -0.522)
+texplosion     = -6.834  (+2.31 / -174)
+variance       = 0.4158  (+0.493 / -0.0475)
+
+log10(M_BH/Msun) = 5.798 (+0.265 / -0.447)
+M_BH             = 6.282e+05 Msun (+5.29e+05 / -4.04e+05)
